@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-haraedo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHaraedo",
+  "ontologySha256": "f0e5b6acf8c4e3e15efd69fc4c36cdb172661a161bd9d74c1b13d2dd70ccb1a3",
+  "ontologyMetadataSha256": "868c883830b033d452f49661ce17f58ec154762fe0daad1aeb64c8d59397b535",
+  "sdkTreeSha256": "e409daff01eae9bd88af9440aa814541d5609b6924a3420b01f421dcd782cda5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "43ccc241617ecbdb17cac0bfe8e87d514b0d58a55529dc97ac6455cf957a6a7f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2c3843c8bdb18885188481f4ae712482415e81b165c8f48a661acd2626be240d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f09eb36fb17dd27ab3b5b51b4d6e740eaeac7465a44e7b906271a89e05569a84"
+    },
+    {
+      "path": "sdk/ontology/actions/approveIntakeRequest.ts",
+      "sha256": "b64c55f8a21fe1f87cb811ac3211b73e2d6434cbf2ff6d3d1aac993da0ada645"
+    },
+    {
+      "path": "sdk/ontology/actions/assignOperator.ts",
+      "sha256": "5b169b75a700bb939dd089598ff9cbd570ad35368c3187ee979c838acc7b01fb"
+    },
+    {
+      "path": "sdk/ontology/actions/completeDispatch.ts",
+      "sha256": "cfab88cfbc3a3781f9c8a96d491caf8ffc278a01a3fbad437f3c731c72389b7b"
+    },
+    {
+      "path": "sdk/ontology/actions/createDispatchOrder.ts",
+      "sha256": "a95e98245656a68909518abdfced1d78d3fb8589e45529762f666e9fe6c8d2be"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "3d734014e1d22a26f563afcdbc8a3a04e473aab174b8c8161e53942ac87ba1ba"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFacility.ts",
+      "sha256": "b19c311117807996dbb37e2e26d507a212a10b991bf7529c0377dede976e3bbc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "46c36d075b3d57e1aecafd89ea7ebd2d8729dc3d2c6e201477ac150c07454e80"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6f4ce92f9db201b3eb980a65112da61d80be5875b1d9127fbb9970a3970d9128"
+    },
+    {
+      "path": "sdk/ontology/objects/CitizenIntakeRequest.ts",
+      "sha256": "b2d115108efc05de40714710e5f0c6900d17292039a268b4a3b7859195f21e7e"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRoute.ts",
+      "sha256": "7033143f9202c8493dab2a27967255364fa4a857bc1525e7930962771d167aec"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchOrder.ts",
+      "sha256": "b5fc484d75358841a745bcf10f1775ec25fe04acfc5a384432c5d17f4b7a90f3"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorAssignment.ts",
+      "sha256": "ba2c41a7d1b728eca8f75dd5da52e1c1c5d2a2550f787a7759f8fbb7979067b9"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessingFacility.ts",
+      "sha256": "f10d8dd26565b70b9efad5a091004d074a4444c408907bdaf8af41212320a183"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "45a4766d5b5146512f4a6cdcfad1c5a23d736655805d1c7466dfb698a324f928"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
