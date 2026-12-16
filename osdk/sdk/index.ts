@@ -15,6 +15,8 @@ export {
   CitizenIntakeRequest,
   CollectionRoute,
   DispatchOrder,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OperatorAssignment,
   ProcessingFacility,
   SocialPost,

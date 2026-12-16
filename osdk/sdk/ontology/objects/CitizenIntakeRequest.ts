@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DispatchOrder } from './DispatchOrder.js';
-import type { SocialPost } from './SocialPost.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +19,36 @@ import type {
 
 export namespace CitizenIntakeRequest {
   export type PropertyKeys =
-    | 'citizenName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedVolumeCubicMeters'
+    | 'estimatedWeightKg'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
     | 'itemCount'
+    | 'ontologyVerificationState'
     | 'pickupAddress'
+    | 'repositoryAnchorId'
+    | 'requesterName'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly dispatchOrders: DispatchOrder.ObjectSet;
-    readonly socialPosts: SocialPost.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitizenName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citizenName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +70,9 @@ export namespace CitizenIntakeRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedVolumeCubicMeters'
+     *   display name: 'EstimatedWeightKg'
      */
-    readonly estimatedVolumeCubicMeters: $PropType['double'] | undefined;
+    readonly estimatedWeightKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +100,27 @@ export namespace CitizenIntakeRequest {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PickupAddress'
      */
     readonly pickupAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequesterName'
+     */
+    readonly requesterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,14 +178,15 @@ export interface CitizenIntakeRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       dispatchOrders: $ObjectMetadata.Link<DispatchOrder, true>;
-      socialPosts: $ObjectMetadata.Link<SocialPost, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +195,9 @@ export interface CitizenIntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CitizenName'
+       *   display name: 'CanonicalTargetId'
        */
-      citizenName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +219,9 @@ export interface CitizenIntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedVolumeCubicMeters'
+       *   display name: 'EstimatedWeightKg'
        */
-      estimatedVolumeCubicMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      estimatedWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +249,27 @@ export interface CitizenIntakeRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PickupAddress'
        */
       pickupAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequesterName'
+       */
+      requesterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

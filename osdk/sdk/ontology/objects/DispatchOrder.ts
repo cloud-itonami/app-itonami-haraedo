@@ -4,6 +4,7 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CitizenIntakeRequest } from './CitizenIntakeRequest.js';
 import type { CollectionRoute } from './CollectionRoute.js';
 import type { OperatorAssignment } from './OperatorAssignment.js';
+import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +20,42 @@ import type {
 
 export namespace DispatchOrder {
   export type PropertyKeys =
-    | 'assignedOperatorId'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeId'
     | 'scheduledPickupTime'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehicleId';
+    | 'vehicleType';
 
   export interface Links {
     readonly collectionRoutes: CollectionRoute.ObjectSet;
     readonly intakeRequest: $SingleLinkAccessor<CitizenIntakeRequest>;
     readonly operatorAssignments: OperatorAssignment.ObjectSet;
+    readonly socialPosts: SocialPost.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedOperatorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedOperatorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +89,15 @@ export namespace DispatchOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +113,12 @@ export namespace DispatchOrder {
     /**
      *   property status: active
      *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -108,9 +131,9 @@ export namespace DispatchOrder {
     /**
      *   property status: active
      *
-     *   display name: 'VehicleId'
+     *   display name: 'VehicleType'
      */
-    readonly vehicleId: $PropType['string'] | undefined;
+    readonly vehicleType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +164,7 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
     strictProps: DispatchOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DispatchOrder';
-    description: 'An operator-generated dispatch order linking a citizen request to a vehicle and route.';
+    description: 'A logistics order coordinating vehicle and operator assignment for waste collection.';
     displayName: 'Dispatch Order';
     icon: {
       type: 'blueprint';
@@ -150,15 +173,16 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       collectionRoutes: $ObjectMetadata.Link<CollectionRoute, true>;
       intakeRequest: $ObjectMetadata.Link<CitizenIntakeRequest, false>;
       operatorAssignments: $ObjectMetadata.Link<OperatorAssignment, true>;
+      socialPosts: $ObjectMetadata.Link<SocialPost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +191,15 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedOperatorId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +233,15 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +257,12 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -233,9 +275,9 @@ export interface DispatchOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehicleId'
+       *   display name: 'VehicleType'
        */
-      vehicleId: $PropertyDef<'string', 'nullable', 'single'>;
+      vehicleType: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DispatchOrder';
     status: 'ACTIVE';
