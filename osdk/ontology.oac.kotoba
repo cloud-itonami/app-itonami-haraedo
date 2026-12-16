@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.haraedobulkwaste.ontology
+(ontology cloud.itonami.haraedobulkywaste.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-haraedo")
-  (:iri-base "https://itonami.cloud/ns/haraedo-bulk-waste#")
+  (:iri-base "https://itonami.cloud/ns/haraedo-bulky-waste#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :haraedo-bulk-waste/CitizenIntakeRequest
+  (class :haraedo-bulky-waste/CitizenIntakeRequest
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/citizenName :haraedo-bulk-waste/pickupAddress :haraedo-bulk-waste/itemCount :haraedo-bulk-waste/estimatedVolumeCubicMeters :haraedo-bulk-waste/submittedAt :haraedo-bulk-waste/isApproved])
-    (:invariant "A CitizenIntakeRequest must have isApproved=true before a DispatchOrder can be created.")
-    (:meaning "Enforces that only validated citizen requests can proceed to dispatch."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/requesterName :haraedo-bulky-waste/pickupAddress :haraedo-bulky-waste/itemCount :haraedo-bulky-waste/estimatedWeightKg :haraedo-bulky-waste/submittedAt :haraedo-bulky-waste/isApproved])
+    (:invariant "A request must have isApproved=true and a valid pickupAddress before a DispatchOrder may be created.")
+    (:meaning "Governs whether a citizen intake request passes validation and admission checks before dispatch."))
 
-  (class :haraedo-bulk-waste/ProcessingFacility
+  (class :haraedo-bulky-waste/DispatchOrder
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/facilityName :haraedo-bulk-waste/countryCode :haraedo-bulk-waste/dailyCapacityTons :haraedo-bulk-waste/operationalSince :haraedo-bulk-waste/isActive])
-    (:invariant "The sum of dailyCapacityTons across all active ProcessingFacilities must not be exceeded by total daily intake volume.")
-    (:meaning "Prevents overloading a processing facility beyond its daily capacity."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/routeId :haraedo-bulky-waste/scheduledPickupTime :haraedo-bulky-waste/vehicleType :haraedo-bulky-waste/status :haraedo-bulky-waste/completedAt])
+    (:invariant "Sum of estimatedWeightKg across all active DispatchOrders for a CollectionRoute must not exceed dailyCapacityTons * 1000 of the linked Proce")
+    (:meaning "Ensures that no dispatch route exceeds the daily processing capacity of its target facility."))
 
-  (class :haraedo-bulk-waste/DispatchOrder
+  (class :haraedo-bulky-waste/ProcessingFacility
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/vehicleId :haraedo-bulk-waste/routeId :haraedo-bulk-waste/assignedOperatorId :haraedo-bulk-waste/scheduledPickupTime :haraedo-bulk-waste/isCompleted])
-    (:invariant "A CollectionRoute's estimatedDurationMinutes must not exceed the assigned operator's shift duration.")
-    (:meaning "Ensures collection routes are geographically coherent and time-bounded."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/facilityName :haraedo-bulky-waste/countryCode :haraedo-bulky-waste/dailyCapacityTons :haraedo-bulky-waste/isOperational :haraedo-bulky-waste/registeredAt])
+    (:invariant "OperatorAssignment.isOnDuty must be true at the time of assignment; assignment is rejected otherwise.")
+    (:meaning "Prevents assignment of an operator who is not currently on duty."))
 
-  (class :haraedo-bulk-waste/CollectionRoute
+  (class :haraedo-bulky-waste/CollectionRoute
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/routeName :haraedo-bulk-waste/estimatedDurationMinutes :haraedo-bulk-waste/totalStops :haraedo-bulk-waste/lastUpdated :haraedo-bulk-waste/isOptimal])
-    (:invariant "An OperatorAssignment can only be created when isOnDuty=true and the current time falls within shiftStart and shiftEnd.")
-    (:meaning "Validates that an operator is on duty before assignment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/routeName :haraedo-bulky-waste/estimatedDurationMinutes :haraedo-bulky-waste/stopCount :haraedo-bulky-waste/isActive])
+    (:invariant "DispatchOrder.status must follow the sequence: created -> assigned -> in-transit -> completed; no backward transitions are permitted.")
+    (:meaning "Enforces valid state transitions for DispatchOrder from creation through completion."))
 
-  (class :haraedo-bulk-waste/OperatorAssignment
+  (class :haraedo-bulky-waste/OperatorAssignment
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/operatorName :haraedo-bulk-waste/operatorBadgeId :haraedo-bulk-waste/shiftStart :haraedo-bulk-waste/shiftEnd :haraedo-bulk-waste/isOnDuty])
-    (:invariant "A SocialPost must have isPublished=false until all linked CitizenIntakeRequests have isApproved=true.")
-    (:meaning "Controls when agent-generated social posts may be published."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/operatorName :haraedo-bulky-waste/operatorBadgeId :haraedo-bulky-waste/assignedAt :haraedo-bulky-waste/isOnDuty])
+    (:invariant "SocialPost.isPublished may only be set to true when the linked DispatchOrder.status equals 'completed'.")
+    (:meaning "Controls whether a SocialPost may be published based on dispatch completion status."))
 
-  (class :haraedo-bulk-waste/SocialPost
+  (class :haraedo-bulky-waste/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:haraedo-bulk-waste/DomainGovernedArtifact])
-    (:primary-key :haraedo-bulk-waste/entityId)
-    (:required [:haraedo-bulk-waste/entityId :haraedo-bulk-waste/platform :haraedo-bulk-waste/content :haraedo-bulk-waste/publishedAt :haraedo-bulk-waste/engagementCount :haraedo-bulk-waste/isPublished])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :haraedo-bulky-waste/entityId)
+    (:required [:haraedo-bulky-waste/entityId :haraedo-bulky-waste/platform :haraedo-bulky-waste/content :haraedo-bulky-waste/publishedAt :haraedo-bulky-waste/isPublished])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A social-media post generated by the haraedo agent for citizen communication or status updates."))
+    (:meaning "A published social media post related to waste disposal operations or citizen communications."))
 
-  (relation :haraedo-bulk-waste/intakeRequestToDispatch
-    (:from :haraedo-bulk-waste/CitizenIntakeRequest)
-    (:to :haraedo-bulk-waste/DispatchOrder)
-    (:foreign-key :haraedo-bulk-waste/entityId))
+  (relation :haraedo-bulky-waste/intakeRequestToDispatch
+    (:from :haraedo-bulky-waste/CitizenIntakeRequest)
+    (:to :haraedo-bulky-waste/DispatchOrder)
+    (:foreign-key :haraedo-bulky-waste/entityId))
 
-  (relation :haraedo-bulk-waste/dispatchToRoute
-    (:from :haraedo-bulk-waste/DispatchOrder)
-    (:to :haraedo-bulk-waste/CollectionRoute)
-    (:foreign-key :haraedo-bulk-waste/entityId))
+  (relation :haraedo-bulky-waste/dispatchToRoute
+    (:from :haraedo-bulky-waste/DispatchOrder)
+    (:to :haraedo-bulky-waste/CollectionRoute)
+    (:foreign-key :haraedo-bulky-waste/entityId))
 
-  (relation :haraedo-bulk-waste/dispatchToOperator
-    (:from :haraedo-bulk-waste/DispatchOrder)
-    (:to :haraedo-bulk-waste/OperatorAssignment)
-    (:foreign-key :haraedo-bulk-waste/entityId))
+  (relation :haraedo-bulky-waste/dispatchToOperator
+    (:from :haraedo-bulky-waste/DispatchOrder)
+    (:to :haraedo-bulky-waste/OperatorAssignment)
+    (:foreign-key :haraedo-bulky-waste/entityId))
 
-  (relation :haraedo-bulk-waste/routeToFacility
-    (:from :haraedo-bulk-waste/CollectionRoute)
-    (:to :haraedo-bulk-waste/ProcessingFacility)
-    (:foreign-key :haraedo-bulk-waste/entityId))
+  (relation :haraedo-bulky-waste/routeToFacility
+    (:from :haraedo-bulky-waste/CollectionRoute)
+    (:to :haraedo-bulky-waste/ProcessingFacility)
+    (:foreign-key :haraedo-bulky-waste/entityId))
 
-  (relation :haraedo-bulk-waste/intakeToSocialPost
-    (:from :haraedo-bulk-waste/CitizenIntakeRequest)
-    (:to :haraedo-bulk-waste/SocialPost)
-    (:foreign-key :haraedo-bulk-waste/entityId))
+  (relation :haraedo-bulky-waste/dispatchToSocialPost
+    (:from :haraedo-bulky-waste/DispatchOrder)
+    (:to :haraedo-bulky-waste/SocialPost)
+    (:foreign-key :haraedo-bulky-waste/entityId))
 
-  (action :haraedo-bulk-waste/approve-intake-request
-    (:target :haraedo-bulk-waste/CitizenIntakeRequest)
+  (cross-relation :haraedo-bulky-waste/haraedoBulkyWasteToRepositoryAnchor
+    (:from :haraedo-bulky-waste/CitizenIntakeRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :haraedo-bulky-waste/repositoryAnchorId))
+
+  (cross-relation :haraedo-bulky-waste/haraedoBulkyWasteToCanonicalParent
+    (:from :haraedo-bulky-waste/CitizenIntakeRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :haraedo-bulky-waste/canonicalTargetId))
+
+  (action :haraedo-bulky-waste/register-facility
+    (:target :haraedo-bulky-waste/ProcessingFacility)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Approve a citizen's bulky-waste disposal request and mark it ready for dispatch."))
+    (:meaning "Register a new processing facility into the global registry."))
 
-  (action :haraedo-bulk-waste/create-dispatch-order
-    (:target :haraedo-bulk-waste/DispatchOrder)
+  (action :haraedo-bulky-waste/approve-intake-request
+    (:target :haraedo-bulky-waste/CitizenIntakeRequest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a new dispatch order linking an approved intake request to a vehicle and route."))
+    (:meaning "Approve a citizen's bulky-waste disposal request for dispatch."))
 
-  (action :haraedo-bulk-waste/assign-operator
-    (:target :haraedo-bulk-waste/OperatorAssignment)
+  (action :haraedo-bulky-waste/create-dispatch-order
+    (:target :haraedo-bulky-waste/DispatchOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign a field operator to a dispatch order for execution."))
+    (:meaning "Create a new dispatch order linking an approved intake request to a route."))
 
-  (action :haraedo-bulk-waste/complete-dispatch
-    (:target :haraedo-bulk-waste/DispatchOrder)
+  (action :haraedo-bulky-waste/assign-operator
+    (:target :haraedo-bulky-waste/OperatorAssignment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a dispatch order as completed after successful collection."))
+    (:meaning "Assign a human operator to an active dispatch order."))
 
-  (action :haraedo-bulk-waste/register-facility
-    (:target :haraedo-bulk-waste/ProcessingFacility)
+  (action :haraedo-bulky-waste/complete-dispatch
+    (:target :haraedo-bulky-waste/DispatchOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Add or update a processing facility entry in the worldwide registry."))
+    (:meaning "Mark a dispatch order as completed after waste collection."))
 
-  (action :haraedo-bulk-waste/publish-social-post
-    (:target :haraedo-bulk-waste/SocialPost)
+  (action :haraedo-bulky-waste/publish-social-post
+    (:target :haraedo-bulky-waste/SocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish a social-media post generated by the haraedo agent."))
+    (:meaning "Publish a social media post about a completed or in-progress operation."))
 
 )

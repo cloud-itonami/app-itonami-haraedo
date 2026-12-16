@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerFacility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     countryCode: {
       displayName: 'CountryCode';
       multiplicity: false;
@@ -59,17 +65,29 @@ export namespace registerFacility {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isOperational: {
+      displayName: 'IsOperational';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    operationalSince: {
-      displayName: 'OperationalSince';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace registerFacility {
   };
 
   /**
-   * Add or update a processing facility entry in the worldwide registry.
+   * Register a new processing facility into the global registry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly countryCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -105,9 +125,13 @@ export namespace registerFacility {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operationalSince?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerFacility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add or update a processing facility entry in the worldwide registry.
+     * Register a new processing facility into the global registry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFacility.Params,
@@ -132,12 +156,13 @@ export namespace registerFacility {
 }
 
 /**
- * Add or update a processing facility entry in the worldwide registry.
+ * Register a new processing facility into the global registry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} countryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} dailyCapacityTons
@@ -146,15 +171,17 @@ export namespace registerFacility {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} facilityName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [operationalSince]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFacility extends ActionDefinition<registerFacility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFacility';
-    description: 'Add or update a processing facility entry in the worldwide registry.';
+    description: 'Register a new processing facility into the global registry.';
     displayName: 'Register Facility';
     modifiedEntities: {
       ProcessingFacility: {

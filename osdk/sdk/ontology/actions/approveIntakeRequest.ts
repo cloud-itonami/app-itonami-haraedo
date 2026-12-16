@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveIntakeRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    citizenName: {
-      displayName: 'CitizenName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,8 +35,8 @@ export namespace approveIntakeRequest {
       nullable: false;
       type: 'string';
     };
-    estimatedVolumeCubicMeters: {
-      displayName: 'EstimatedVolumeCubicMeters';
+    estimatedWeightKg: {
+      displayName: 'EstimatedWeightKg';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -65,8 +65,26 @@ export namespace approveIntakeRequest {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     pickupAddress: {
       displayName: 'PickupAddress';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requesterName: {
+      displayName: 'RequesterName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +110,10 @@ export namespace approveIntakeRequest {
   };
 
   /**
-   * Approve a citizen's bulky-waste disposal request and mark it ready for dispatch.
+   * Approve a citizen's bulky-waste disposal request for dispatch.
    */
   export interface Params {
-    readonly citizenName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,7 +121,7 @@ export namespace approveIntakeRequest {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedVolumeCubicMeters?: ActionParam.PrimitiveType<'double'> | null;
+    readonly estimatedWeightKg?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -113,7 +131,13 @@ export namespace approveIntakeRequest {
 
     readonly itemCount: ActionParam.PrimitiveType<'integer'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly pickupAddress: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requesterName: ActionParam.PrimitiveType<'string'>;
 
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace approveIntakeRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a citizen's bulky-waste disposal request and mark it ready for dispatch.
+     * Approve a citizen's bulky-waste disposal request for dispatch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveIntakeRequest.Params,
@@ -140,22 +164,25 @@ export namespace approveIntakeRequest {
 }
 
 /**
- * Approve a citizen's bulky-waste disposal request and mark it ready for dispatch.
+ * Approve a citizen's bulky-waste disposal request for dispatch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} citizenName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} [estimatedVolumeCubicMeters]
+ * @param {ActionParam.PrimitiveType<"double">} [estimatedWeightKg]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
  * @param {ActionParam.PrimitiveType<"integer">} itemCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} pickupAddress
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} requesterName
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace approveIntakeRequest {
 export interface approveIntakeRequest extends ActionDefinition<approveIntakeRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveIntakeRequest';
-    description: "Approve a citizen's bulky-waste disposal request and mark it ready for dispatch.";
+    description: "Approve a citizen's bulky-waste disposal request for dispatch.";
     displayName: 'Approve Intake Request';
     modifiedEntities: {
       CitizenIntakeRequest: {

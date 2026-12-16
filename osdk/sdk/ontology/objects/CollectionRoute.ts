@@ -18,16 +18,18 @@ import type {
 
 export namespace CollectionRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOptimal'
-    | 'lastUpdated'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeName'
-    | 'totalStops'
+    | 'stopCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +39,12 @@ export namespace CollectionRoute {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +84,21 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsOptimal'
+     *   display name: 'IsActive'
      */
-    readonly isOptimal: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +108,9 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'TotalStops'
+     *   display name: 'StopCount'
      */
-    readonly totalStops: $PropType['integer'] | undefined;
+    readonly stopCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     strictProps: CollectionRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CollectionRoute';
-    description: 'A planned geographic route for bulky-waste collection vehicles.';
+    description: 'A planned geographic route for waste collection operations.';
     displayName: 'Collection Route';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       dispatchOrder: $ObjectMetadata.Link<DispatchOrder, false>;
@@ -161,6 +175,12 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +220,21 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOptimal'
+       *   display name: 'IsActive'
        */
-      isOptimal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +244,9 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalStops'
+       *   display name: 'StopCount'
        */
-      totalStops: $PropertyDef<'integer', 'nullable', 'single'>;
+      stopCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

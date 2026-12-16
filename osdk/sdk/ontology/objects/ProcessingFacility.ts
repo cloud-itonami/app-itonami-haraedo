@@ -17,6 +17,7 @@ import type {
 
 export namespace ProcessingFacility {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'countryCode'
     | 'createdAt'
     | 'dailyCapacityTons'
@@ -25,8 +26,10 @@ export namespace ProcessingFacility {
     | 'executionMode'
     | 'facilityName'
     | 'governanceStatus'
-    | 'isActive'
-    | 'operationalSince'
+    | 'isOperational'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +38,12 @@ export namespace ProcessingFacility {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace ProcessingFacility {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsOperational'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalSince'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationalSince: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ProcessingFacility extends $ObjectTypeDefinition {
     strictProps: ProcessingFacility.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcessingFacility';
-    description: 'A worldwide registry entry for a bulky-waste processing or treatment facility.';
+    description: 'A registered facility for processing bulky-waste items globally.';
     displayName: 'Processing Facility';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ProcessingFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       collectionRoute: $ObjectMetadata.Link<CollectionRoute, false>;
@@ -158,6 +179,12 @@ export interface ProcessingFacility extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface ProcessingFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsOperational'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalSince'
+       *   display name: 'OntologyVerificationState'
        */
-      operationalSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

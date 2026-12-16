@@ -17,16 +17,18 @@ import type {
 
 export namespace OperatorAssignment {
   export type PropertyKeys =
+    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOnDuty'
+    | 'ontologyVerificationState'
     | 'operatorBadgeId'
     | 'operatorName'
-    | 'shiftEnd'
-    | 'shiftStart'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,18 @@ export namespace OperatorAssignment {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssignedAt'
+     */
+    readonly assignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +88,12 @@ export namespace OperatorAssignment {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperatorBadgeId'
      */
     readonly operatorBadgeId: $PropType['string'] | undefined;
@@ -86,15 +106,9 @@ export namespace OperatorAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShiftStart'
-     */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
     strictProps: OperatorAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorAssignment';
-    description: 'An assignment record linking a field operator to a dispatch order.';
+    description: 'An assignment linking a human operator to a dispatch order.';
     displayName: 'Operator Assignment';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       dispatchOrder: $ObjectMetadata.Link<DispatchOrder, false>;
@@ -158,6 +172,18 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssignedAt'
+       */
+      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,6 +223,12 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperatorBadgeId'
        */
       operatorBadgeId: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +241,9 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShiftStart'
-       */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
